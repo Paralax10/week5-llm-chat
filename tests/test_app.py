@@ -142,8 +142,3 @@ def test_documentation_page_loads():
     assert response.status_code == 200
     assert b"CI/CD and Self-Hosted LLM Chat" in response.data
     assert b"Architecture and request path" in response.data
-
-
-def test_ci_failure_demo():
-    """Temporary test proving that CI blocks a failing deployment."""
-    assert 1 == 2

@@ -245,6 +245,25 @@ Local language model       chatapp database
     </section>
 
     <section class="docs-section">
+        <h2>CI failure demonstration</h2>
+        <p>
+            Commit <code>5eec5cc</code> deliberately introduced a
+            failing automated test. GitHub Actions failed the test job
+            and skipped deployment.
+        </p>
+        <p>
+            Production remained on the previous successful commit.
+            The temporary test was then removed and all six tests
+            passed again.
+        </p>
+        <p>
+            <a href="https://github.com/Paralax10/week5-llm-chat/actions/runs/46305776444">
+                View the failed GitHub Actions run
+            </a>
+        </p>
+    </section>
+
+    <section class="docs-section">
         <h2>What I learned</h2>
         <p>
             One issue I encountered was that PyMySQL returns tuples

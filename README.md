@@ -330,3 +330,17 @@ deployment and reboot checks have been completed.
 
 A second successful deployment and a deliberately failed test run
 will be documented after they have been completed.
+
+
+### CI failure demonstration
+
+- Commit: `5eec5cc`
+- A temporary test was deliberately made to fail.
+- GitHub Actions reported a failed test job.
+- The deployment job was skipped.
+- Production remained on the previous successful commit.
+
+[View the failed GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46305776444)
+
+The temporary failing test was subsequently removed, and all six
+remaining tests passed locally.
