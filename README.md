@@ -314,3 +314,19 @@ The local automated suite currently contains six tests covering:
 Additional evidence from GitHub Actions and the production server
 will be recorded on the documentation page after the corresponding
 deployment and reboot checks have been completed.
+
+
+## Deployment history
+
+### First successful deployment
+
+- Commit: `522cc3d89e29037f146cb5838713798f8744ad1b`
+- CI lint and test job: passed.
+- Automatic deployment job: passed.
+- Health endpoint: returned the exact deployed commit SHA.
+- Week 2 application: remained accessible after deployment.
+
+[View the first successful GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46304887034)
+
+A second successful deployment and a deliberately failed test run
+will be documented after they have been completed.
