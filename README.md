@@ -188,8 +188,8 @@ sudo chown root:chatapp /etc/chatapp/chatapp.env
 sudo chmod 640 /etc/chatapp/chatapp.env
 ```
 
-Application directories use mode `750`; application files use
-mode `640`. The service runs as `chatapp:chatapp`, not root.
+The application directory and virtual-environment root use
+mode `750`; application files use mode `640`. The service runs as `chatapp:chatapp`, not root.
 
 ## Nginx and systemd
 
@@ -311,9 +311,9 @@ The local automated suite currently contains six tests covering:
 - Empty and invalid chat requests.
 - A successful chat request using mocked MariaDB and Ollama services.
 
-Additional evidence from GitHub Actions and the production server
-will be recorded on the documentation page after the corresponding
-deployment and reboot checks have been completed.
+Server command outputs, deployment SHA checks, reboot verification,
+and application/network checks are documented on the
+[Week 5 documentation page](http://195.148.20.243/viikko5/documentation).
 
 
 ## Deployment history
@@ -328,22 +328,28 @@ deployment and reboot checks have been completed.
 
 [View the first successful GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46304887034)
 
-A second successful deployment and a deliberately failed test run
-will be documented after they have been completed.
+### Second successful deployment
+
+- Commit: `f74c4d8`.
+- CI test job: passed.
+- Automatic deployment job: passed.
+- Health endpoint: returned the deployed commit SHA.
+
+[View the second successful GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46305504343).
 
 
 ### CI failure demonstration
 
 - Commit: `5eec5cc`
-- A temporary test was deliberately made to fail.
-- GitHub Actions reported a failed test job.
-- The deployment job was skipped.
+- A deliberate failing change was pushed.
+- The GitHub Actions validation job failed.
+- The dependent deployment job was skipped.
 - Production remained on the previous successful commit.
 
 [View the failed GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46305776444)
 
-The temporary failing test was subsequently removed, and all six
-remaining tests passed locally.
+The temporary change was subsequently removed, and the normal
+six-test suite passed again.
 
 
 ## Reboot verification
