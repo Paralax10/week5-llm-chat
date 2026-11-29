@@ -344,3 +344,27 @@ will be documented after they have been completed.
 
 The temporary failing test was subsequently removed, and all six
 remaining tests passed locally.
+
+
+## Reboot verification
+
+The cPouta virtual machine was rebooted to verify automatic
+service recovery and persistent application data.
+
+After reconnecting to the VM:
+
+- Nginx, MariaDB, Ollama and viikko5 were all active.
+- MariaDB successfully executed `SELECT 1`.
+- Ollama's API returned the installed model list.
+- The Week 5 health endpoint returned HTTP 200.
+- The Week 2 and Week 5 applications both returned HTTP 200.
+- The previously stored conversation history was still available
+  after reboot.
+
+This verifies that the application starts automatically and that
+conversation history persists across VM restarts.
+
+The application and Ollama ports were also verified to listen only
+on localhost. External connection attempts to ports 5001 and 11434
+timed out, confirming that these services are not directly exposed
+to the internet.

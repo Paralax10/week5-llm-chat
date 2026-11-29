@@ -273,6 +273,30 @@ Local language model       chatapp database
             the history retrieval.
         </p>
     </section>
+
+    <section class="docs-section">
+        <h2>Reboot and persistence verification</h2>
+        <p>
+            The cPouta VM was rebooted to verify automatic service
+            recovery and persistent application data.
+        </p>
+        <ul>
+            <li>Nginx, MariaDB, Ollama and viikko5 were active after reboot.</li>
+            <li>MariaDB successfully executed SELECT 1.</li>
+            <li>Ollama returned its installed model list.</li>
+            <li>Week 5 health endpoint returned HTTP 200.</li>
+            <li>Week 2 and Week 5 applications both returned HTTP 200.</li>
+            <li>Existing conversation history remained available after reboot.</li>
+        </ul>
+        <p>
+            This verifies automatic service startup and conversation
+            persistence across VM restarts.
+        </p>
+        <p>
+            Gunicorn and Ollama listen on localhost only. External
+            connection attempts to ports 5001 and 11434 timed out.
+        </p>
+    </section>
 </main>
 </body>
 </html>
