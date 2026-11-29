@@ -13,7 +13,7 @@ def test_health_returns_commit():
     assert response.status_code == 200
     assert response.get_json() == {
         "status": "ok",
-        "commit": "test-commit",
+        "commit": "intentional-pytest-failure",
     }
 
 
