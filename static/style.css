@@ -1,0 +1,248 @@
+:root {
+    color-scheme: dark;
+    --background: #09070f;
+    --surface: #15111f;
+    --surface-light: #211a30;
+    --border: #35264d;
+    --purple: #9147e8;
+    --purple-hover: #a968f5;
+    --purple-light: #c4a0ff;
+    --text: #f5f0ff;
+    --muted: #a99bbd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at top, #211132 0%, transparent 55%),
+        var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.45);
+}
+
+header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0 0 6px;
+    color: var(--purple-light);
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.messages {
+    min-height: 350px;
+    max-height: 550px;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.message {
+    width: fit-content;
+    max-width: 85%;
+    margin: 12px 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.message.user {
+    margin-left: auto;
+    background: var(--purple);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+    margin-right: auto;
+    background: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 120px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--purple-light);
+}
+
+.input-row {
+    display: flex;
+    gap: 12px;
+}
+
+textarea {
+    flex: 1;
+    resize: vertical;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0e0a16;
+    color: var(--text);
+    font: inherit;
+}
+
+textarea::placeholder {
+    color: #81738f;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(145, 71, 232, 0.2);
+}
+
+button {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--purple);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--purple-hover);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+#status {
+    min-height: 24px;
+    color: #ff829e;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    .chat-container {
+        margin: 8px auto;
+        padding: 16px;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}
+.page-nav {
+    margin-top: 14px;
+}
+
+.page-nav a,
+.docs-container a {
+    color: var(--purple-light);
+    text-decoration: none;
+}
+
+.page-nav a:hover,
+.docs-container a:hover {
+    color: var(--purple-hover);
+    text-decoration: underline;
+}
+
+.docs-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.45);
+}
+
+.docs-section {
+    margin-top: 28px;
+    line-height: 1.7;
+}
+
+.docs-section h2 {
+    color: var(--purple-light);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+.docs-container code,
+.docs-container pre {
+    background: #0e0a16;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.docs-container code {
+    padding: 2px 6px;
+    overflow-wrap: anywhere;
+}
+
+.docs-container pre {
+    padding: 16px;
+    overflow-x: auto;
+    color: var(--purple-light);
+    line-height: 1.5;
+}
+
+.docs-container li {
+    margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+    .docs-container {
+        margin: 8px auto;
+        padding: 16px;
+    }
+}

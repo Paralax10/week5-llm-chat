@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 5 Documentation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="docs-container">
+    <header>
+        <h1>Week 5: CI/CD and Self-Hosted LLM Chat</h1>
+        <p>Technical documentation and deployment evidence</p>
+        <nav class="page-nav">
+            <a href="{{ url_for('index') }}">Back to chat</a>
+        </nav>
+    </header>
+
+    <section class="docs-section">
+        <h2>Project links</h2>
+        <p>
+            Chat:
+            <a href="{{ url_for('index') }}">Open Local AI Chat</a>
+        </p>
+        <p>
+            GitHub repository:
+            <a href="https://github.com/Paralax10/week5-llm-chat">
+                Paralax10/week5-llm-chat
+            </a>
+        </p>
+        <p>
+            The chat is hosted on my cPouta server under
+            <code>/viikko5/</code>.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Architecture and request path</h2>
+        <pre>
+Browser
+  |
+  v
+Nginx (/viikko5/)
+  |
+  v
+Gunicorn / Flask (127.0.0.1:5001)
+  |                         |
+  v                         v
+Ollama (127.0.0.1:11434)   MariaDB
+Local language model       chatapp database
+        </pre>
+        <p>
+            Nginx receives public HTTP requests and forwards Week 5
+            requests to Gunicorn on localhost. Flask sends model
+            requests to the local Ollama server and stores conversation
+            messages in MariaDB.
+        </p>
+        <p>
+            Flask uses a browser session identifier to keep conversations
+            separate. The conversation history is retrieved from MariaDB
+            when the page loads.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>CI/CD pipeline</h2>
+        <p>
+            GitHub Actions runs on every push and pull request.
+            The test job installs the development dependencies,
+            runs Ruff, and executes the pytest suite.
+        </p>
+        <p>
+            Deployment runs only for pushes to the main branch and
+            depends on the test job succeeding (<code>needs: test</code>).
+            A failing test therefore prevents deployment.
+        </p>
+        <p>
+            The deployment job connects to the server using a dedicated
+            SSH key stored in GitHub Actions secrets. It copies the
+            application to a temporary directory and runs the repository's
+            deployment script.
+        </p>
+        <p>
+            The script installs dependencies, updates the application,
+            writes the deployed Git commit SHA to
+            <code>/etc/chatapp/deployment.env</code>, installs the
+            Week 5 Nginx and systemd configuration, validates Nginx,
+            and restarts only <code>viikko5.service</code>.
+        </p>
+        <p>
+            Finally, the workflow checks
+            <code>/viikko5/health</code> and compares its commit SHA
+            with the commit being deployed.
+        </p>
+        <p>
+            GitHub Actions secrets used by the workflow:
+            <code>SERVER_HOST</code>, <code>SERVER_USER</code>,
+            <code>DEPLOY_SSH_PRIVATE_KEY</code>, and
+            <code>DEPLOY_KNOWN_HOSTS</code>.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Users, permissions and secrets</h2>
+        <p>
+            The Flask application runs as the dedicated non-login Linux
+            user <code>chatapp</code>, with group <code>chatapp</code>,
+            through the <code>viikko5.service</code> systemd unit.
+        </p>
+        <p>
+            Application files are owned by <code>ubuntu:chatapp</code>.
+            Directories use mode <code>750</code> and files use
+            mode <code>640</code>.
+        </p>
+        <p>
+            The production environment file is
+            <code>/etc/chatapp/chatapp.env</code>, owned by
+            <code>root:chatapp</code> with mode <code>640</code>.
+            It contains the database password and application settings.
+            The deployment commit SHA is kept separately in
+            <code>/etc/chatapp/deployment.env</code>.
+        </p>
+        <p>
+            The MariaDB application account is
+            <code>chatapp@localhost</code>. Its current grants are
+            SELECT and INSERT on the application's own database.
+            The application does not need schema modification privileges
+            at runtime.
+        </p>
+        <p>
+            GitHub Actions uses a separate Ed25519 SSH key pair.
+            The private key and known_hosts entry are stored as
+            repository secrets and are not committed to Git.
+        </p>
+        <p>
+            SSH password authentication and root login are disabled.
+            Public-key authentication is enabled.
+        </p>
+        <p>
+            The cPouta security group permits SSH from changing
+            GitHub-hosted runner addresses using an unrestricted
+            source range. This means SSH is reachable from the internet.
+            The dedicated key, restricted authorized_keys entry,
+            and disabled password and root logins reduce exposure.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Model and server resources</h2>
+        <p>
+            The application uses <code>qwen3.5:0.8b</code> through
+            Ollama. The model was selected to fit the server's available
+            memory and CPU resources.
+        </p>
+        <p>Server resource evidence:</p>
+        <ul>
+            <li>Memory: 7.6 GiB total, 5.2 GiB available.</li>
+            <li>Swap: 0 bytes configured.</li>
+            <li>Root disk: 77 GiB total, 70 GiB available.</li>
+            <li>Model size reported by Ollama: 1.3 GB.</li>
+            <li>Loaded model process: approximately 545 MB, CPU execution.</li>
+        </ul>
+        <p>
+            The VM has sufficient available memory for this small model.
+            The model is loaded on demand and can be unloaded when idle.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Nginx and systemd</h2>
+        <p>
+            Week 5 uses the existing Nginx site. The main site configuration
+            includes <code>snippets/viikko5.conf</code> inside its existing
+            server block. The deployment updates only this snippet.
+        </p>
+        <p>
+            Nginx proxies <code>/viikko5/</code> to
+            <code>127.0.0.1:5001</code>. Gunicorn is not exposed directly
+            to the internet. Ollama listens on
+            <code>127.0.0.1:11434</code>.
+        </p>
+        <p>
+            The existing Week 2 application remains on port 5000 and
+            its original Nginx route is preserved.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Database and Week 4 replication</h2>
+        <p>
+            Chat history is stored in the separate MariaDB database
+            <code>chatapp</code> on server A. The application connects
+            through the local MariaDB Unix socket.
+        </p>
+        <p>
+            The Week 5 <code>chatapp</code> database is not configured
+            for replication to server B. Week 4's replication setup
+            covers its own database workload, while server B is a
+            read-only replica and is not used for chat writes.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>Automated and manual test results</h2>
+        <ul>
+            <li>Ruff lint check: passed locally.</li>
+            <li>Pytest: 5 tests passed locally.</li>
+            <li>Mocked chat test: database and Ollama mocked successfully.</li>
+            <li>Live Flask, MariaDB and Ollama integration test: passed.</li>
+            <li>Week 5 health endpoint: HTTP 200.</li>
+            <li>Week 5 static CSS and JavaScript: HTTP 200.</li>
+            <li>Week 2 page: HTTP 200 after Week 5 configuration.</li>
+        </ul>
+        <p>
+            Additional deployment evidence will be added after the GitHub
+            Actions workflow has completed its deployment tests.
+            This includes two successful deployments of different commits,
+            a failed-test run where deployment is skipped, a reboot test,
+            and checks from outside the server that the application and
+            model ports are not publicly reachable.
+        </p>
+    </section>
+
+    <section class="docs-section">
+        <h2>What I learned</h2>
+        <p>
+            One issue I encountered was that PyMySQL returns tuples
+            for query rows by default. Calling <code>reverse()</code>
+            directly on the returned tuple collection caused an error.
+            Converting the result to a list before reversing it fixed
+            the history retrieval.
+        </p>
+    </section>
+</main>
+</body>
+</html>
+EOF
