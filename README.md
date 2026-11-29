@@ -340,17 +340,15 @@ and application/network checks are documented on the
 
 ### CI failure demonstration
 
-- Commit: `5eec5cc`
-- A deliberate failing change was pushed.
-- The GitHub Actions validation job failed.
+- Commit: `a2cd0df`
+- Ruff passed successfully.
+- Pytest failed: `test_health_returns_commit` (1 failed, 5 passed).
+- GitHub Actions validation failed.
 - The dependent deployment job was skipped.
-- Production remained on the previous successful commit.
+- Production remained on the previous successful version.
+- The test assertion was restored and a passing recovery commit was deployed.
 
-[View the failed GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46305776444)
-
-The temporary change was subsequently removed, and the normal
-six-test suite passed again.
-
+[View the failed GitHub Actions run](https://github.com/Paralax10/week5-llm-chat/actions/runs/46316838490)
 
 ## Reboot verification
 
