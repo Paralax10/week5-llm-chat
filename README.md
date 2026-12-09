@@ -1,3 +1,30 @@
+## Week 6 – Docker, SearXNG and Virtual Hosts
+
+### Task A – Docker and SearXNG
+
+SearXNG is running in a Docker container on a separate Pouta Linux server.
+
+- **SearXNG:** http://195.148.20.243/salainenhakukone/
+- **Docker container status (`docker ps`):** [Screenshot](Viikko6/docker-ps.png)
+- **Docker resource usage (`docker stats`):** [Screenshot](Viikko6/docker-stats.png)
+
+The SearXNG container is accessed through an Nginx reverse proxy.
+
+### Task B – DNS, HTTPS and Virtual Hosts
+
+Two virtual hosts are configured on the web server using separate document roots.
+
+**Virtual host 1 – HTTP and HTTPS**
+- HTTP: http://srv085.dyn.oulu.net
+- HTTPS: https://srv085.dyn.oulu.net
+- Document root: `/var/www/srv085`
+
+**Virtual host 2 – HTTP**
+- HTTP: http://fip-195-148-20-243.kaj.poutavm.fi
+- Document root: `/var/www/fip`
+
+Both virtual hosts serve different HTML content. The HTTPS virtual host uses the OAMK wildcard certificate for `*.dyn.oulu.net`.
+
 # Week 5 – CI/CD and Self-Hosted LLM Chat
 
 A Flask-based web chat application deployed to a CSC cPouta virtual
